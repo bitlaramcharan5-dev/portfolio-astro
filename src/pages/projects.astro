@@ -1,0 +1,20 @@
+---
+import projects from "../collections/projects.json";
+import Layout from "../layouts/main.astro";
+import Project from "../components/project.astro";
+const business = projects.filter((project) => project.category === "Business website" || project.category === "Studio website");
+const products = projects.filter((project) => project.category === "AI product" || project.category === "Web app");
+---
+
+<Layout title="Work — Ramcharan Bitla">
+  <main class="page-wrap">
+    <header class="page-intro"><p class="eyebrow">Selected work · 2024—2026</p><h1>Built to be <em>useful.</em></h1><p>Live and clickable — products, websites and experiments built end to end.</p></header>
+    <section class="portfolio-section"><div class="section-title"><h2>Websites for businesses</h2><span>{business.length} projects</span></div><div class="project-grid">{business.map((project, index) => <Project {...project} index={index + 1} />)}</div></section>
+    <section class="portfolio-section"><div class="section-title"><h2>Web apps &amp; AI products</h2><span>{products.length} projects</span></div><div class="project-grid">{products.map((project, index) => <Project {...project} index={index + 2} />)}</div></section>
+    <section class="pitch-row"><div><p class="eyebrow">Pitch decks</p><h2>Seven investor stories, shaped from scratch.</h2><p>MarketBeacon · Habibi Budget · Loopync · VidyaVani · MediVoice AI · CardioSense · Saathii AI</p></div><a href="https://drive.google.com/drive/folders/1xeSIclXDgyKLTodAS7aSNAhksigb8pz8" target="_blank" rel="noreferrer">Browse the decks <span aria-hidden="true">↗</span></a></section>
+  </main>
+</Layout>
+
+<style>
+  :global(body){background:#ffffff!important;color:#0a0a0a}.page-wrap{max-width:1120px;margin:52px auto 100px;padding:0 34px}.page-intro{padding:38px 0 45px;border-bottom:1px solid #e5e5e5}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#111111;font-weight:700;margin:0 0 15px}.page-intro h1{font:500 clamp(52px,8vw,83px)/.98 Georgia,serif;letter-spacing:-.055em;margin:0}.page-intro h1 em{color:#111111}.page-intro>p:last-child{font-size:14px;color:#595959;margin:18px 0 0}.portfolio-section{padding-top:37px}.section-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:17px}.section-title h2{font:500 24px Georgia,serif;margin:0}.section-title span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b6b6b}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pitch-row{margin-top:58px;padding:28px 30px;background:#f0f0f0;display:flex;align-items:center;justify-content:space-between;gap:25px}.pitch-row h2{font:500 27px Georgia,serif;margin:0 0 10px}.pitch-row p:not(.eyebrow){font-size:11px;color:#595959;line-height:1.6;margin:0}.pitch-row a{white-space:nowrap;font-size:11px;color:#111111;border-bottom:1px solid #acacac;padding-bottom:5px;font-weight:700}.pitch-row a span{padding-left:8px}@media(max-width:700px){.page-wrap{padding:0 20px;margin:35px auto 70px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.section-title h2{font-size:21px}.pitch-row{align-items:flex-start;flex-direction:column;padding:25px 22px}}@media(max-width:460px){.project-grid{grid-template-columns:1fr}.project-art{height:175px}}
+</style>

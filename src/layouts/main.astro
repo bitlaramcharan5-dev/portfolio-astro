@@ -1,0 +1,57 @@
+---
+import Footer from "../components/footer.astro";
+import Header from "../components/header.astro";
+import SquareLines from "../components/square-lines.astro";
+import "../assets/css/main.css";
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content="Ramcharan Bitla designs, builds and ships AI products, business websites and investor pitch decks." />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Used to add dark mode right away, adding here prevents any flicker -->
+    <script is:inline>
+      if (typeof Storage !== 'undefined') {
+        if (
+          localStorage.getItem('dark_mode') &&
+          localStorage.getItem('dark_mode') == 'true'
+        ) {
+          document.documentElement.classList.add('dark')
+        }
+      }
+    </script>
+
+    <style>
+      .prose img {
+        border-radius: 20px;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="/portfolio-astro/favicon.svg" />
+    <Fragment set:html={import.meta.env.HEADER_INJECT} />
+    <style is:global>
+      html,
+      body {
+        overflow-x: hidden;
+      }
+      /* dark palette pinned: the pages force a light palette, so dark mode must not invert text */
+      html.dark body { background: #ffffff !important; color: #0a0a0a !important; }
+      html.dark header a, html.dark header span, html.dark header button, html.dark header div { color: #0a0a0a !important; }
+      html.dark footer, html.dark footer a, html.dark footer span, html.dark footer p, html.dark footer div { color: #0a0a0a !important; background-color: #ffffff !important; }
+      html.dark footer { border-color: #e5e5e5 !important; }
+    </style>
+  </head>
+  <body class="antialiased bg-white dark:bg-neutral-950">
+    <SquareLines />
+    <Header />
+    <slot />
+    <Footer />
+    <script src="../assets/js/main.js"></script>
+    <Fragment set:html={import.meta.env.FOOTER_INJECT} />
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import projects from "../collections/projects.json";
+import Layout from "../layouts/main.astro";
+import Project from "../components/project.astro";
+const featured = projects.filter((project) => project.featured);
+---
+
+<Layout title="Ramcharan Bitla — AI products, websites & pitch decks">
+  <main>
+    <section class="hero-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> AI products · Websites · Pitch decks</p>
+        <h1>I turn ideas into things people can <span>actually use.</span></h1>
+        <p class="hero-intro">I design, build and ship AI products, business websites and investor pitch decks — end to end.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="/portfolio-astro/projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="tel:+919381720929">Let’s talk <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof"><span>{projects.length}</span> live projects <i></i> <span>7</span> investor decks</div>
+      </div>
+      <div class="portrait-frame">
+        <div class="portrait-note">Builder<br />by nature<span>✳</span></div>
+        <img src="/portfolio-astro/assets/images/ramcharan.png" alt="Ramcharan Bitla" fetchpriority="high" />
+        <span class="portrait-caption">Ramcharan Bitla <span>·</span> Portfolio 2026</span>
+      </div>
+      <span class="hero-index">01 — INTRODUCTION</span>
+    </section>
+
+    <section class="work-section" aria-labelledby="selected-work">
+      <div class="section-heading">
+        <div><p class="eyebrow">A few things I’ve shipped</p><h2 id="selected-work">Selected work<span class="accent-dot">.</span></h2></div>
+        <a class="text-link" href="/portfolio-astro/projects">See all {projects.length} projects <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        {featured.map((project, index) => <Project {...project} index={index + 1} />)}
+      </div>
+    </section>
+
+    <section class="deck-callout">
+      <div><p class="eyebrow">From product thinking to the room</p><h2>Ideas, made clear.<br /><span>Stories, made fundable.</span></h2><p>Seven investor decks, designed and written by me — including MarketBeacon, Habibi Budget, Loopync and CardioSense.</p></div>
+      <a class="button button-light" href="https://drive.google.com/drive/folders/1xeSIclXDgyKLTodAS7aSNAhksigb8pz8" target="_blank" rel="noreferrer">View the pitch decks <span aria-hidden="true">↗</span></a>
+      <span class="deck-mark" aria-hidden="true">R.</span>
+    </section>
+
+    <section class="contact-band"><p class="eyebrow">Have a good problem to solve?</p><h2>Let’s make something<br />useful together.</h2><a class="button button-dark" href="tel:+919381720929">Call +91 93817 20929 <span aria-hidden="true">↗</span></a></section>
+  </main>
+</Layout>
+
+<style>
+  :global(:root){--ink:#0a0a0a;--muted:#595959;--line:#e5e5e5;--paper:#ffffff;--berry:#111111;--blush:#f0f0f0}
+  :global(body){background:var(--paper)!important;color:var(--ink)}
+  .hero-shell{max-width:1120px;min-height:640px;margin:28px auto 0;padding:58px 34px 92px;display:grid;grid-template-columns:1.05fr .82fr;align-items:center;gap:8%;position:relative}
+  .hero-copy{padding:0 0 24px 14px}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--berry);font-weight:700;margin:0 0 22px}.status-dot{width:7px;height:7px;border-radius:99px;background:#404040;display:inline-block;margin:0 8px 1px 0;box-shadow:0 0 0 4px #40404018}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,6vw,76px);line-height:1.02;letter-spacing:-.055em;font-weight:500;max-width:630px;margin:0}h1 span{color:var(--berry);font-style:italic}.hero-intro{font-size:16px;line-height:1.8;color:#635b59;max-width:480px;margin:25px 0 0}.hero-actions{display:flex;align-items:center;gap:27px;margin-top:31px}.button{display:inline-flex;align-items:center;gap:24px;border-radius:3px;padding:15px 19px;font-size:12px;font-weight:650;letter-spacing:.01em;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button-dark{background:var(--ink);color:white}.button-dark:hover{background:var(--berry)}.button-light{background:#f5f5f5;color:var(--ink);position:relative;z-index:2}.button-light:hover{background:white}.text-link{font-size:12px;font-weight:650;border-bottom:1px solid #a3a3a3;padding:0 0 5px;color:var(--ink)}.text-link span{color:var(--berry);padding-left:5px}.hero-proof{margin-top:39px;color:#6b6b6b;font-size:11px;letter-spacing:.035em}.hero-proof span{font-family:Georgia,serif;color:var(--ink);font-size:19px;margin-right:4px}.hero-proof i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#a79c99;margin:0 13px 3px}
+  .portrait-frame{position:relative;width:min(100%,380px);justify-self:center;padding:14px 14px 38px;background:#f2f2f2;transform:rotate(1.5deg);box-shadow:0 22px 55px #3a3a3a14}.portrait-frame:before{content:'';position:absolute;inset:0;border:1px solid #dadada;transform:translate(9px,9px);z-index:-1}.portrait-frame img{display:block;width:100%;height:460px;object-fit:cover;object-position:center 32%;filter:saturate(.91)}.portrait-caption{display:block;padding-top:12px;font-family:Georgia,serif;font-size:13px}.portrait-caption span{color:var(--berry);padding:0 4px}.portrait-note{position:absolute;z-index:2;top:47px;left:-32px;padding:13px 17px;background:#ffffff;color:var(--berry);font:italic 15px/1.25 Georgia,serif;box-shadow:0 6px 18px #2b2b2b1a;transform:rotate(-7deg)}.portrait-note span{display:block;font:20px sans-serif;margin-top:5px}.hero-index{position:absolute;bottom:40px;left:48px;color:#aca19e;font-size:9px;letter-spacing:.16em}
+  .work-section{max-width:1120px;margin:65px auto 110px;padding:0 34px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:27px}.section-heading .eyebrow{margin-bottom:8px}.section-heading h2,.contact-band h2{font:500 clamp(38px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}.accent-dot{color:var(--berry)}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .deck-callout{max-width:1120px;margin:0 auto 100px;padding:48px 54px;min-height:250px;position:relative;overflow:hidden;background:var(--berry);color:white;display:flex;align-items:center;justify-content:space-between;gap:32px}.deck-callout .eyebrow{color:#d2d2d2;margin-bottom:16px}.deck-callout h2{font:500 clamp(34px,4vw,46px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:0 0 13px}.deck-callout h2 span{color:#e0e0e0;font-style:italic}.deck-callout p:not(.eyebrow){color:#ededed;max-width:460px;font-size:13px;line-height:1.7;margin:0}.deck-mark{position:absolute;right:210px;top:-105px;font:italic 330px Georgia,serif;color:#ffffff0b;pointer-events:none}.contact-band{text-align:center;padding:35px 24px 105px}.contact-band .eyebrow{margin-bottom:14px}.contact-band h2{margin-bottom:25px}.contact-band .button{margin:auto}
+  @media(max-width:760px){.hero-shell{margin-top:12px;min-height:auto;grid-template-columns:1fr;gap:40px;padding:46px 24px 67px}.hero-copy{padding:0}.hero-intro{font-size:15px}.portrait-frame{width:min(84%,360px);margin:0 12px 0 auto}.portrait-frame img{height:420px}.hero-index{left:25px;bottom:25px}.work-section{padding:0 22px;margin:40px auto 75px}.section-heading{align-items:start;gap:14px;flex-direction:column}.project-grid{grid-template-columns:1fr 1fr;gap:10px}.deck-callout{margin:0 16px 70px;padding:34px 26px;align-items:flex-start;flex-direction:column}.deck-mark{right:15px}.contact-band{padding-bottom:75px}}
+  @media(max-width:460px){h1{font-size:49px}.hero-actions{gap:18px}.project-grid{grid-template-columns:1fr}.portrait-frame img{height:390px}}
+</style>
